@@ -98,6 +98,50 @@ return {
 				"delve",
 			},
 			handlers = {
+				js = function()
+					local dap = require("dap")
+					for _, adapter in ipairs({ "pwa-node", "pwa-chrome" }) do
+						dap.adapters[adapter] = {
+							type = "server",
+							host = "localhost",
+							port = "${port}",
+							executable = {
+								command = vim.fn.expand("$MASON/bin/js-debug-adapter"),
+								args = { "${port}" },
+							},
+						}
+					end
+					local configs = {
+						{
+							type = "pwa-node",
+							request = "launch",
+							name = "Node: launch current file",
+							program = "${file}",
+							cwd = "${workspaceFolder}",
+							sourceMaps = true,
+						},
+						{
+							type = "pwa-node",
+							request = "attach",
+							name = "Node: attach to process",
+							processId = require("dap.utils").pick_process,
+							cwd = "${workspaceFolder}",
+							sourceMaps = true,
+						},
+						{
+							-- Start Chrome with --remote-debugging-port=9222 first
+							type = "pwa-chrome",
+							request = "attach",
+							name = "Chrome: attach (port 9222)",
+							port = 9222,
+							webRoot = "${workspaceFolder}",
+							sourceMaps = true,
+						},
+					}
+					for _, ft in ipairs({ "javascript", "javascriptreact", "typescript", "typescriptreact" }) do
+						dap.configurations[ft] = configs
+					end
+				end,
 				python = function(config)
 					config.adapters = {
 						type = "executable",

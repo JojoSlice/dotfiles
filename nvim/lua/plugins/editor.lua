@@ -48,7 +48,28 @@ return {
 				"markdown", "markdown_inline", "bash", "vim", "vimdoc", "regex",
 				"go", "gomod", "gosum", "gowork", "angular", "query",
 			})
+
+			-- nvim-treesitter (main) starts neither highlighting nor indent by itself
+			local function start(bufnr)
+				if pcall(vim.treesitter.start, bufnr) then
+					vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				end
+			end
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("treesitter-start", { clear = true }),
+				callback = function(args)
+					start(args.buf)
+				end,
+			})
+			-- FileType may already have fired for the buffer opened at startup
+			start(vim.api.nvim_get_current_buf())
 		end,
+	},
+
+	{
+		"folke/ts-comments.nvim",
+		event = "VeryLazy",
+		opts = {},
 	},
 
 	{
