@@ -36,6 +36,7 @@ return {
 
 	{
 		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
 		lazy = false,
 		build = ":TSUpdate",
 		config = function()
@@ -51,6 +52,12 @@ return {
 
 			-- nvim-treesitter (main) starts neither highlighting nor indent by itself
 			local function start(bufnr)
+				-- skip special buffers (oil://, help, terminals, …) and buffers without a filetype,
+				-- e.g. the directory buffer from `nvim .` that oil is still taking over
+				local bo = vim.bo[bufnr]
+				if bo.buftype ~= "" or bo.filetype == "" or bo.filetype == "oil" then
+					return
+				end
 				if pcall(vim.treesitter.start, bufnr) then
 					vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 				end
@@ -95,19 +102,6 @@ return {
 		"windwp/nvim-ts-autotag",
 		event = { "BufReadPre", "BufNewFile" },
 		opts = {},
-	},
-
-	{
-		"luckasRanarison/tailwind-tools.nvim",
-		dependencies = { "nvim-treesitter/nvim-treesitter" },
-		opts = {
-			server = { override = false },
-			document_color = {
-				enabled = true,
-				kind = "inline",
-				debounce = 200,
-			},
-		},
 	},
 
 	{

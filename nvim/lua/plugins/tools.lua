@@ -95,7 +95,6 @@ return {
 				"netcoredbg",
 				"codelldb",
 				"debugpy",
-				"delve",
 			},
 			handlers = {
 				js = function()
