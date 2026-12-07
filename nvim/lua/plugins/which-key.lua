@@ -21,7 +21,6 @@ return {
 			{ "<leader>p", group = "Oil (File explorer)" },
 			{ "<leader>b", group = "Buffer" },
 			{ "<leader>x", group = "Trouble (Diagnostics)" },
-			{ "<leader>F", group = "Flutter" },
 			{ "<leader>1", hidden = true },
 			{ "<leader>2", hidden = true },
 			{ "<leader>3", hidden = true },

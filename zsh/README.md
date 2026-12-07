@@ -26,6 +26,7 @@ Vid första start av Zsh installeras Zinit och plugins automatiskt.
 |---------|-------|
 | **fzf** | Fuzzy-sökning — `Ctrl+R` historik, `Ctrl+T` filer, `Alt+C` mappar |
 | **zoxide** | Smart `cd` — lär sig dina vanliga kataloger |
+| **fnm** | Node-versioner — byter automatiskt vid `cd` om `.nvmrc`/`.node-version` finns |
 
 ## Keybindings
 
@@ -43,9 +44,14 @@ Vid första start av Zsh installeras Zinit och plugins automatiskt.
 
 | Alias | Kommando |
 |-------|----------|
-| `ls` | `ls --color` |
 | `c` | `clear` |
-| `winhome` | `cd /mnt/c/Users/Johan/` |
+| `ll` | `ls -lah` |
+| `v` | `nvim` |
+| `ni` | `npm install` |
+| `nr` | `npm run` |
+| `nrd` / `nrb` / `nrt` / `nrl` | `npm run dev` / `build` / `test` / `lint` |
+
+Egna/jobbspecifika inställningar läggs i `~/.zshrc.local` (läses in sist, ej i git).
 
 ## Anpassa prompten
 
@@ -59,3 +65,4 @@ p10k configure
 - **Zinit installeras inte** — säkerställ att `git` finns installerat
 - **Plugins läser in långsamt** — kör `zinit update` för att uppdatera
 - **Zoxide fungerar inte** — kontrollera att `eval "$(zoxide init --cmd cd zsh)"` finns i `.zshrc`
+- **Fel Node-version** — `fnm list`, `fnm use <version>`, `fnm default <version>`

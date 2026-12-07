@@ -8,22 +8,25 @@ Kör `install.sh` från repots rot — den skapar symlinken `~/.config/nvim → 
 
 Vid första start av Neovim installeras alla plugins automatiskt via Lazy, och alla LSP-servrar, formatters och debuggers via Mason.
 
-**Krav:** Neovim 0.10+, en [Nerd Font](https://www.nerdfonts.com/) i terminalen.
+**Krav:** Neovim 0.11+, en [Nerd Font](https://www.nerdfonts.com/) i terminalen.
 
 ## Språkstöd
 
+Den här branchen (`mac-work`) är avskalad för Node-baserad utveckling.
+
 | Språk | LSP | Formatter | Debugger |
 |-------|-----|-----------|----------|
-| TypeScript/JavaScript | ts_ls, eslint | prettier | js-debug-adapter |
-| Rust | rust-analyzer | rustfmt | codelldb |
-| Go | gopls | goimports | delve |
-| Python | pyright | ruff | debugpy |
-| C# | roslyn | csharpier | netcoredbg |
-| Dart/Flutter | dart | dart_format | — |
-| Gleam | gleam | gleam_format | — |
-| Svelte | svelte | prettier | — |
-| Lua | lua_ls | stylua | — |
-| HTML/CSS/JSON/YAML | html, cssls, jsonls, yamlls | prettier | — |
+| TypeScript/JavaScript (Node, React) | vtsls, eslint | prettierd | js-debug-adapter |
+| Angular | angularls | prettierd | js-debug-adapter |
+| HTML/CSS/SCSS/Tailwind | html, cssls, tailwindcss | prettierd | — |
+| JSON/YAML/Markdown | jsonls, yamlls | prettierd | — |
+| Lua (bara för nvim-configen) | lua_ls | stylua | — |
+
+ESLint kör `fixAll` vid sparning när eslint-servern är ansluten. Formatering sker via prettierd.
+
+**TypeScript-specifikt** (`Space c…`): `co` organisera imports, `cM` lägg till saknade imports, `cu` ta bort oanvänt, `cF` fixa allt, `gS` gå till källdefinition.
+
+**Debug:** `Space dc` → välj "Node: launch current file" eller "Node: attach to process" (starta processen med `node --inspect`).
 
 ## Viktigaste keybindings
 

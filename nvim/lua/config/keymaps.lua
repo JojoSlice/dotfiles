@@ -90,13 +90,3 @@ map("n", "<leader>dr", function() require("dap").repl.open() end, { desc = "Open
 map("n", "<leader>dl", function() require("dap").run_last() end, { desc = "Run last" })
 map("n", "<leader>dt", function() require("dap").terminate() end, { desc = "Terminate" })
 map("n", "<leader>du", function() require("dapui").toggle() end, { desc = "Toggle DAP UI" })
-
--- Flutter
-map("n", "<leader>Fr", "<cmd>FlutterRun<CR>", { desc = "Flutter Run" })
-map("n", "<leader>Fq", "<cmd>FlutterQuit<CR>", { desc = "Flutter Quit" })
-map("n", "<leader>FR", "<cmd>FlutterRestart<CR>", { desc = "Flutter Restart" })
-map("n", "<leader>Fd", "<cmd>FlutterDevices<CR>", { desc = "Flutter Devices" })
-map("n", "<leader>Fe", "<cmd>FlutterEmulators<CR>", { desc = "Flutter Emulators" })
-map("n", "<leader>Fl", "<cmd>FlutterLogClear<CR>", { desc = "Flutter Log Clear" })
-map("n", "<leader>Fo", "<cmd>FlutterOutlineToggle<CR>", { desc = "Flutter Outline" })
-map("n", "<leader>Ft", "<cmd>FlutterDevTools<CR>", { desc = "Flutter DevTools" })

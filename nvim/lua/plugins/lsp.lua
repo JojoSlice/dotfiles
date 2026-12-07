@@ -103,22 +103,10 @@ return {
 					},
 				},
 			})
-			vim.lsp.config("pyright", {
-				settings = {
-					python = {
-						analysis = {
-							typeCheckingMode = "basic",
-							autoSearchPaths = true,
-							useLibraryCodeForTypes = true,
-							diagnosticMode = "workspace",
-						},
-					},
-				},
-			})
 
 			vim.lsp.enable({
-				"vtsls", "lua_ls", "html", "cssls", "jsonls", "eslint",
-				"yamlls", "pyright", "gopls", "tailwindcss", "angularls",
+				"vtsls", "eslint", "html", "cssls", "jsonls", "yamlls",
+				"tailwindcss", "angularls", "lua_ls",
 			})
 		end,
 	},
@@ -135,12 +123,7 @@ return {
 
 	{
 		"williamboman/mason.nvim",
-		opts = {
-			registries = {
-				"github:mason-org/mason-registry",
-				"github:Crashdummyy/mason-registry",
-			},
-		},
+		opts = {},
 	},
 
 	{
@@ -148,37 +131,22 @@ return {
 		dependencies = { "williamboman/mason.nvim" },
 		opts = {
 			ensure_installed = {
-				"stylua",
-				"prettierd",
-				"csharpier",
+				-- Node / web
 				"vtsls",
-				"tailwindcss-language-server",
-				"lua-language-server",
+				"eslint-lsp",
+				"prettierd",
 				"html-lsp",
 				"css-lsp",
-				"eslint-lsp",
 				"json-lsp",
-				"roslyn",
 				"yaml-language-server",
-				"actionlint",
-				"pyright",
-				"ruff",
-				"gopls",
-				"goimports",
+				"tailwindcss-language-server",
 				"angular-language-server",
+				"actionlint",
+				-- nvim-config
+				"lua-language-server",
+				"stylua",
 			},
 		},
-	},
-
-	{
-		"seblyng/roslyn.nvim",
-		ft = "cs",
-		dependencies = { "saghen/blink.cmp" },
-		opts = function()
-			return {
-				capabilities = require("blink.cmp").get_lsp_capabilities(),
-			}
-		end,
 	},
 
 	{
@@ -193,11 +161,11 @@ return {
 				html = { "prettierd" },
 				css = { "prettierd" },
 				json = { "prettierd" },
-				cs = { "csharpier" },
 				yaml = { "prettierd" },
-				dart = { "dart_format" },
-				python = { "ruff_format", "ruff_organize_imports" },
-				go = { "goimports" },
+				jsonc = { "prettierd" },
+				scss = { "prettierd" },
+				markdown = { "prettierd" },
+				graphql = { "prettierd" },
 				htmlangular = { "prettierd" },
 			},
 			format_on_save = {

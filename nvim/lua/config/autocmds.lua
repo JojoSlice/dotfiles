@@ -14,6 +14,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		if client and client:supports_method("textDocument/inlayHint", args.buf) then
 			vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
 		end
+		-- inline color swatches (Tailwind classes, CSS colors); replaces tailwind-tools.nvim
+		if client and client:supports_method("textDocument/documentColor", args.buf) then
+			vim.lsp.document_color.enable(true, { bufnr = args.buf }, { style = "virtual" })
+		end
 	end,
 })
 

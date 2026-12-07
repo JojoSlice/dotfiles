@@ -1,58 +1,40 @@
-# Start SSH agent automatically and add key
-if [ -z "$SSH_AUTH_SOCK" ]; then
-   eval "$(ssh-agent -s)" > /dev/null
-   ssh-add ~/.ssh/id_ed25519 2>/dev/null
+# ── Homebrew (Apple Silicon: /opt/homebrew, Intel: /usr/local) ───────────────
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -x /usr/local/bin/brew ]; then
+  eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-# Disable Powerlevel10k instant prompt as it was causing issues
-typeset -g POWERLEVEL9K_INSTANT_PROMPT=off
-
-
-# Set the directory we want to store zinit and plugins
+# ── Zinit ─────────────────────────────────────────────────────────────────────
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
-
-# Download Zinit, if it's not there yet
 if [ ! -d "$ZINIT_HOME" ]; then
-   mkdir -p "$(dirname $ZINIT_HOME)"
-   git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+  mkdir -p "$(dirname "$ZINIT_HOME")"
+  git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 fi
-
-# Source/Load zinit
 source "${ZINIT_HOME}/zinit.zsh"
 
-# Add in Powerlevel10k
+# Prompt
 zinit ice depth=1; zinit light romkatv/powerlevel10k
 
-# Add in zsh plugins
+# Plugins
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit light Aloxaf/fzf-tab
 
-# Add in snippets
-zinit snippet OMZP::command-not-found
-
-# Load completions
+# Completions
 autoload -Uz compinit && compinit
-
 zinit cdreplay -q
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+# Kör `p10k configure` för att skapa/ändra ~/.p10k.zsh
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# Keybindings
+# ── Keybindings ───────────────────────────────────────────────────────────────
 bindkey -v
 bindkey '^j' history-search-backward
 bindkey '^k' history-search-forward
 
-# History
+# ── History ───────────────────────────────────────────────────────────────────
 HISTSIZE=5000
 HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
@@ -65,86 +47,44 @@ setopt hist_save_no_dups
 setopt hist_ignore_dups
 setopt hist_find_no_dups
 
-# Completion styling
+# ── Completion styling ────────────────────────────────────────────────────────
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
-zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'CLICOLOR_FORCE=1 ls -G $realpath'
+zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'CLICOLOR_FORCE=1 ls -G $realpath'
 
-# Aliases
-# change winhome alias to point at your windows home dir!
-alias winhome='cd /mnt/c/Users/Johan/'
-alias ls='ls --color'
-alias c='clear'
-
-# Shell integrations
-
-# Add paths for user-installed binaries
-export PATH="$HOME/.cargo/bin:$PATH"
+# ── PATH ──────────────────────────────────────────────────────────────────────
 export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.npm-global/bin:$PATH"
-export PATH="$HOME/.dotnet/tools:$PATH"
 
-export PATH="$HOME/.fzf/bin:$PATH"
-# eval "$(fzf --zsh)"
-eval "$(zoxide init --cmd cd zsh)"
+# ── Verktyg ───────────────────────────────────────────────────────────────────
+export EDITOR=nvim
+export VISUAL=nvim
+export CLICOLOR=1
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+command -v fzf    >/dev/null && source <(fzf --zsh)
+command -v zoxide >/dev/null && eval "$(zoxide init --cmd cd zsh)"
 
-# Initialize NVM (Node Version Manager)
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# ── Node ──────────────────────────────────────────────────────────────────────
+# fnm byter Node-version automatiskt vid `cd` om .nvmrc/.node-version finns
+if command -v fnm >/dev/null; then
+  eval "$(fnm env --use-on-cd --version-file-strategy=recursive --log-level=quiet --shell zsh)"
+fi
 
-# Function to print centered and colored ASCII art
-center_art() {
-    # Return if not in interactive shell
-    [[ $- != *i* ]] && return
+# Angular CLI-completion (bara om ng finns)
+command -v ng >/dev/null && source <(ng completion script)
 
-    local art=(
-        "                                       ::::::::::: ::: ::::::::   ::::::::  ::::    ::: ::::::::::                                  "
-        "                   :+:     :+:            :+:     :+ :+:    :+: :+:    :+: :+:+:   :+: :+:                :+:     :+:               "
-        "    +:+:+:+:+:+:+   +:+ +:+              +:+        +:+        +:+    +:+ :+:+:+  +:+ +:+                  +:+ +:+   +:+:+:+:+:+:+  "
-        "                +#++:++#++:++           +#+        +#+        +#+    +:+ +#+ +:+ +#+ :#::+::#          +#++:++#++:++                "
-        "  +#+#+#+#+#+#+   +#+ +#+              +#+        +#+        +#+    +#+ +#+  +#+#+# +#+                  +#+ +#+   +#+#+#+#+#+#+    "
-        "               #+#     #+#        #+# #+#        #+#    #+# #+#    #+# #+#   #+#+# #+#                #+#     #+#                   "
-        "                                  #####          ########   ########  ###    #### ###                                               "
-    )
+# ── Aliases ───────────────────────────────────────────────────────────────────
+alias c='clear'
+alias ll='ls -lah'
+alias v='nvim'
 
-    # Check if tput is available, otherwise do nothing
-    if ! command -v tput &> /dev/null; then
-        return
-    fi
+# npm
+alias ni='npm install'
+alias nr='npm run'
+alias nrd='npm run dev'
+alias nrb='npm run build'
+alias nrt='npm run test'
+alias nrl='npm run lint'
 
-    local magenta=$(tput setaf 5)
-    local reset=$(tput sgr0)
-    local cols=$(tput cols)
-
-    for line in "${art[@]}"; do
-        local padding_len=$(( (cols - ${#line}) / 2 ))
-        if (( padding_len < 0 )); then
-            padding_len=0
-        fi
-        printf "%*s%s%s%s\n" "$padding_len" "" "$magenta" "$line" "$reset"
-    done
-}
-
-center_art
-unset -f center_art # Clean up the function after use
-
-# Always start in home directory
-cd ~
-export DOTNET_ROOT=$HOME/.dotnet
-export PATH=$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools
-
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
-export PATH="$PATH:$HOME/flutter/bin"
-
-# Generated for envman. Do not edit.
-[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
-export PATH=$PATH:$HOME/.local/opt/go/bin
-
-
-# Load Angular CLI autocompletion.
-source <(ng completion script)
+# ── Lokala/jobbspecifika inställningar (ej i git) ─────────────────────────────
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
